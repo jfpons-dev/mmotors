@@ -1,5 +1,5 @@
 resource "aws_lb_target_group" "app_tg" {
-  name = "m-motors-backend-tg"
+  name        = "m-motors-backend-tg"
   port        = 8000
   target_type = "ip" # Fargate tasks use private IP addresses
   protocol    = "HTTP"

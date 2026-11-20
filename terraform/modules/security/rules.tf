@@ -1,6 +1,6 @@
 resource "aws_vpc_security_group_ingress_rule" "ingress_rule_443_alb_https" {
   security_group_id = aws_security_group.alb.id
-  description       = "Allow public HTTPS traffic to the ALB"
+  description       = "Allow public HTTP traffic to the ALB (HTTPS planned for production)"
   from_port         = 80
   to_port           = 80
   ip_protocol       = "tcp"

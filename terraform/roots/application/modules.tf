@@ -32,3 +32,9 @@ module "loadbalancer" {
   alb_security_group_id = module.security.alb_security_group_id
   public_subnet_ids     = module.network.public_subnet_ids
 }
+
+module "rds" {
+  source                = "../../modules/rds"
+  rds_security_group_id = module.security.rds_security_group_id
+  private_subnet_db_ids = module.network.private_subnet_db_ids
+}
