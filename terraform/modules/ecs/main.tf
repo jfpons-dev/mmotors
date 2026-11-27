@@ -10,7 +10,10 @@ resource "aws_ecs_task_definition" "backend" {
   cpu                      = "256"
   memory                   = "512"
 
+  # Grant ECS permissions to pull ECR images and send logs to CloudWatch.
   execution_role_arn = aws_iam_role.m_motors_ecs_execution_role.arn
+  # Grant the FastAPI container access to its application IAM permissions.
+  task_role_arn = aws_iam_role.documents_ecs_task_role.arn
 
 
   container_definitions = jsonencode([

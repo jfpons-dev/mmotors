@@ -24,6 +24,7 @@ module "ecs" {
   private_subnet_app_ids = module.network.private_subnet_app_ids
   ecs_security_group_id  = module.security.ecs_security_group_id
   target_group_arn       = module.loadbalancer.target_group_arn
+  documents_bucket_arn   = module.storage.documents_bucket_arn
 }
 
 module "loadbalancer" {
@@ -46,5 +47,4 @@ module "storage" {
 module "cloudfront" {
   source                               = "../../modules/cloudfront"
   frontend_bucket_regional_domain_name = module.storage.frontend_bucket_regional_domain_name
-
 }
