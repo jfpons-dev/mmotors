@@ -38,3 +38,13 @@ module "rds" {
   rds_security_group_id = module.security.rds_security_group_id
   private_subnet_db_ids = module.network.private_subnet_db_ids
 }
+
+module "storage" {
+  source = "../../modules/storage"
+}
+
+module "cloudfront" {
+  source                               = "../../modules/cloudfront"
+  frontend_bucket_regional_domain_name = module.storage.frontend_bucket_regional_domain_name
+
+}

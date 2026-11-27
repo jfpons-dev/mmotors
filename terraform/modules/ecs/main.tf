@@ -47,11 +47,11 @@ resource "aws_ecs_service" "backend" {
   desired_count   = 2
   launch_type     = "FARGATE"
 
-network_configuration {
-  subnets          = values(var.private_subnet_app_ids)
-  security_groups  = [var.ecs_security_group_id]
-  assign_public_ip = false
-}
+  network_configuration {
+    subnets          = values(var.private_subnet_app_ids)
+    security_groups  = [var.ecs_security_group_id]
+    assign_public_ip = false
+  }
 
   load_balancer {
     target_group_arn = var.target_group_arn
