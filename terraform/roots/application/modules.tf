@@ -48,3 +48,7 @@ module "cloudfront" {
   source                               = "../../modules/cloudfront"
   frontend_bucket_regional_domain_name = module.storage.frontend_bucket_regional_domain_name
 }
+
+module "cognito" {
+  source = "../../modules/cognito"
+}
