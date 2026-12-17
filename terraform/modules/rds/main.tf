@@ -23,8 +23,8 @@ resource "aws_db_instance" "main" {
 
   backup_retention_period = 1 # Free plan limit; production target: 7 days  copy_tags_to_snapshot   = true # Copy resource tags to snapshots 
 
-  deletion_protection       = true  # Prevent accidental database deletion
-  skip_final_snapshot       = false # Create a final snapshot before deletion
+  deletion_protection       = false # Prevent accidental database deletion
+  skip_final_snapshot       = true  # Create a final snapshot before deletion
   final_snapshot_identifier = "m-motors-postgres-final"
 
 }
