@@ -62,4 +62,7 @@ resource "aws_ecs_service" "backend" {
     container_port   = 8000
   }
 
+  lifecycle {
+    ignore_changes = [task_definition] # Ignore changes to the task definition to avoid re-deploying the service when the task definition is updated.
+  }
 }

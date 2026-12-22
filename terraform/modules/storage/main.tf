@@ -8,7 +8,6 @@ resource "aws_s3_bucket" "frontend" {
 
 # Block all direct public access to S3. Only CloudFront will be granted access through OAC.
 resource "aws_s3_bucket_public_access_block" "frontend" {
-  # Bucket S3 sur lequel appliquer les restrictions
   bucket = aws_s3_bucket.frontend.id
 
   block_public_acls       = true
