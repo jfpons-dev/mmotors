@@ -32,23 +32,74 @@ jobs:
       - name: Run tests
         run: python -m pytest -v test_main.py
 
-  verify-aws-oidc:
-    name: Verify AWS OIDC
+  deploy:
+    name: Deploy backend
     needs: test
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
+    env:
+      ECS_SERVICE: m-motors-backend-service
+      ECS_CLUSTER: m-motors-cluster
+      ECS_TASK_FAMILY: m-motors-backend
+      CONTAINER_NAME: fastapi
+
     permissions:
-      id-token: write
+      id-token: write # Request an OIDC token for AWS authentication
+      contents: read
 
     steps:
+      # checkout the source code
+      - name: Check out the repository
+        uses: actions/checkout@v7  
+
+      # Obtain temporary AWS credentials using OIDC authentication
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v6.3.3
         with:
           role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
           aws-region: eu-west-3
 
+      # Check if the AWS credentials are valid
       - name: Check AWS identity
         run: aws sts get-caller-identity  
+
+      # Build the Docker image with the commit SHA as the tag
+      - name: Build Docker image
+        run: docker build -t m-motors-api:$GITHUB_SHA ./backend
+
+      # Login to ECR
+      - name: Login to ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      # Tag the image with the ECR registry URL and publish it to ECR
+      - name: Push Docker image to ECR
+        env: 
+          ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }} # the ECR registry URL, to make the run command easier to read
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          docker tag m-motors-api:$IMAGE_TAG $ECR_REGISTRY/m-motors-api:$IMAGE_TAG
+          docker push $ECR_REGISTRY/m-motors-api:$IMAGE_TAG
+
+      # Prepare an updated task definition with the new image.
+      - name: Prepare updated ECS task definition
+        id: render-task
+        uses: aws-actions/amazon-ecs-render-task-definition@v1
+        with:
+          task-definition-family: ${{ env.ECS_TASK_FAMILY }}
+          container-name: ${{ env.CONTAINER_NAME }}
+          image: ${{ steps.login-ecr.outputs.registry }}/m-motors-api:${{ github.sha }}
+      
+      # Deploy the updated task definition to ECS
+      - name: Deploy Amazon ECS task definition
+        uses: aws-actions/amazon-ecs-deploy-task-definition@v2
+        with:
+          task-definition: ${{ steps.render-task.outputs.task-definition }}
+          service: ${{ env.ECS_SERVICE }}
+          cluster: ${{ env.ECS_CLUSTER }}
+          wait-for-service-stability: true
+
+      
 
 
