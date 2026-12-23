@@ -49,4 +49,39 @@ resource "aws_cloudfront_distribution" "frontend" {
 
 
 
+resource "aws_cloudfront_distribution" "frontend_secondary" {
+  enabled             = true
+  default_root_object = "index.html"
+  # Limit edge locations to control distribution costs.
+  price_class = "PriceClass_100"
+
+  origin {
+    domain_name              = var.frontend_bucket_regional_domain_name
+    origin_id                = "m-motors-frontend-s3"
+    origin_access_control_id = aws_cloudfront_origin_access_control.frontend.id
+  }
+
+  default_cache_behavior {
+    cache_policy_id        = data.aws_cloudfront_cache_policy.optimized.id
+    allowed_methods        = ["GET", "HEAD"]
+    cached_methods         = ["GET", "HEAD"]
+    target_origin_id       = "m-motors-frontend-s3"
+    viewer_protocol_policy = "redirect-to-https"
+    compress               = true
+
+  }
+
+  # Allow the frontend to be accessed from any geographic location.
+  restrictions {
+    geo_restriction {
+      restriction_type = "none"
+    }
+  }
+  viewer_certificate {
+    cloudfront_default_certificate = true
+  }
+
+
+}
+
 
