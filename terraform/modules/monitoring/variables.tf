@@ -28,3 +28,13 @@ variable "backend_log_group_name" {
   description = "CloudWatch log group of the backend application"
   type        = string
 }
+
+variable "monthly_budget_usd" {
+  description = "Monthly budget in USD"
+  type        = number
+}
+
+variable "ec2_monthly_budget_usd" {
+  description = "Monthly EC2 compute budget in USD"
+  type        = number
+}
