@@ -13,7 +13,7 @@ data "aws_iam_policy_document" "cloudfront_s3_access" {
     condition {
       test     = "StringEquals"
       variable = "AWS:SourceArn"
-      values   = [module.cloudfront.cloudfront_distribution_arn]
+      values   = [module.cloudfront.cloudfront_distribution_arn, module.cloudfront.cloudfront_secondary_distribution_arn]
     }
   }
 }

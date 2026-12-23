@@ -54,13 +54,13 @@ module "cognito" {
 }
 
 module "monitoring" {
-  source = "../../modules/monitoring"
-  monitoring_email = "jfpons.pro@gmail.com"
-  ecs_cluster_name = module.ecs.ecs_cluster_name
-  ecs_service_name = module.ecs.ecs_service_name
-  alb_arn_suffix = module.loadbalancer.alb_arn_suffix
+  source                  = "../../modules/monitoring"
+  monitoring_email        = "jfpons.pro@gmail.com"
+  ecs_cluster_name        = module.ecs.ecs_cluster_name
+  ecs_service_name        = module.ecs.ecs_service_name
+  alb_arn_suffix          = module.loadbalancer.alb_arn_suffix
   target_group_arn_suffix = module.loadbalancer.target_group_arn_suffix
-  backend_log_group_name = module.ecs.backend_log_group_name
-  monthly_budget_usd = 100
-  ec2_monthly_budget_usd = 5
+  backend_log_group_name  = module.ecs.backend_log_group_name
+  monthly_budget_usd      = 100
+  ec2_monthly_budget_usd  = 5
 }
