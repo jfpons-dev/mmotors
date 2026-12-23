@@ -12,3 +12,15 @@ output "backend_task_role_arns" {
     aws_iam_role.documents_ecs_task_role.arn,
   ]
 }
+
+output "ecs_cluster_name" {
+  value = aws_ecs_cluster.main.name
+}
+
+output "ecs_service_name" {
+  value = aws_ecs_service.backend.name
+}
+
+output "backend_log_group_name" {
+  value = aws_cloudwatch_log_group.m_motors_backend.name
+}
